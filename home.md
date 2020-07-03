@@ -1,3 +1,3 @@
-HAC
-Decision maker and HW/IEM Resources
-Node Replacement
+- HAC
+- Decision maker and HW/IEM Resources
+- Node Replacement
