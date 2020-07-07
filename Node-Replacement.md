@@ -74,5 +74,6 @@ $ pcs cluster standby <new-node>
 - Unstandby node when we are sure to start resource on new node
 
 ```
+$ pcs resource cleanup --all # To clean history
 $ pcs cluster unstandby <new-node>
 ```
