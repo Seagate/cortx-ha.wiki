@@ -1,5 +1,12 @@
 # PCS: Node Replacement
 
+### Guildline
+
+- `<node-name>` mean pacemaker cluster node Eg: srvnode-1 srvnode-2
+- `<faulty node>` is Node which is gone bad
+- `<new node>` is new node replaced with `<faulty node>`
+- `<working node>` is node which is part of cluster other that  `<faulty node>`
+
 ### Configure Pacemaker Cluster
 
 - [PCS Cluster Setup](https://github.com/Seagate/cortx-csm/wiki/corosync-pacemaker-setup)
@@ -42,3 +49,30 @@ $ pcs cluster auth srvnode-1 srvnode-2
 $ pcs cluster node add `<new node>`
 ```
 
+### Enable and start node for cluster
+
+- After Enable and start node
+    - All resource will get sycn on nodes
+    - All Rules are get sync on node
+    - `<new node>` will become part of cluster and replace `<faulty node>`
+- Enable and start node
+
+```
+$ pcs cluster enable <new-node>
+$ pcs cluster start <new-node>
+```
+
+- Put node on standby to avoid resource to failback or start on `<new node>`
+
+```
+$ pcs cluster standby <new-node>
+```
+
+### Unstandby New Node
+
+- Configure new node from provision
+- Unstandby node when we are sure to start resource on new node
+
+```
+$ pcs cluster unstandby <new-node>
+```
