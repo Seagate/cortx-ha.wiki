@@ -58,22 +58,7 @@ $ pcs cluster node add `<new node>`
 - Enable and start node
 
 ```
+$ pcs resource cleanup --all # To clean history
 $ pcs cluster enable <new-node>
 $ pcs cluster start <new-node>
-```
-
-- Put node on standby to avoid resource to failback or start on `<new node>`
-
-```
-$ pcs cluster standby <new-node>
-```
-
-### Unstandby New Node
-
-- Configure new node from provision
-- Unstandby node when we are sure to start resource on new node
-
-```
-$ pcs resource cleanup --all # To clean history
-$ pcs cluster unstandby <new-node>
 ```
