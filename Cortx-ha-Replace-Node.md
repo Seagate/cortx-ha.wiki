@@ -31,13 +31,7 @@ ha:
         script: /opt/seagate/cortx/ha/conf/script/ha_setup
         args: config
 
-    test:
-        script: /opt/seagate/cortx/ha/conf/script/ha_setup
-        args: test
 
-    reset:
-        script: /opt/seagate/cortx/ha/conf/script/ha_setup
-        args: reset
 ```
 6. From healthy node run refresh context for cortx-ha
 ```
