@@ -108,7 +108,7 @@ $ ha_setup post_install --config 'json:///root/example_configV1.json'
 ```
 $ ha_setup config --config 'json:///root/example_configV1.json'
 ```
-With these commands the cortx-ha should be provisioned. Following two commands are empty for now and provided just for the completeness.
+With above two commands the cortx-ha should be provisioned. Following two commands are empty for now and provided just for the completeness.
 ### HA:Init
 ```
 $ ha_setup init --config 'json:///root/example_configV1.json'
