@@ -7,39 +7,28 @@
 	
 3. Install and setup Corosync/Pacamaker:
 
-    3.1 Disable selinux policy
-    ```
-	 $ vi /etc/selinux/config
-	 SELINUX=disabled  # Set selinux policy to disabled
-	 $ init 6  # Restart node
-    ```
-    3.2 Disable firewall
-    ```
-	$ systemctl stop firewalld
-	$ systemctl disable firewalld
-    ```
-    3.3 Make sure /etc/hosts is reflected properly or DNS is updated to resolve host names.
+    3.1 Make sure /etc/hosts is reflected properly or DNS is updated to resolve host names.
     ```
 	E.g.
 	$ cat /etc/hosts
 	10.230.241.214 srvnode-1
     ```
-    3.4 Install EPEL Repository, corosync, pacemaker and pcsd.
+    3.2 Install EPEL Repository, corosync, pacemaker and pcsd.
     ```
 	$ yum -y install epel-release
 	$ yum -y install corosync pacemaker pcs
     ```	
-    3.5 Enable pacemaker, corosync, and pcsd service
+    3.3 Enable pacemaker, corosync, and pcsd service
     ```
 	$ systemctl enable pcsd
 	$ systemctl enable corosync
 	$ systemctl enable pacemaker
     ```	
-    3.6 Start pcsd service
+    3.4 Start pcsd service
     ```
 	$ systemctl start pcsd
     ```	
-    3.7 Configure a password for the 'hacluster' user.
+    3.5 Configure a password for the 'hacluster' user.
     ```
 	$ echo <new-password> | passwd --stdin hacluster
     ```
@@ -54,7 +43,12 @@
 	$ yum -y install cortx-ha
     ```
 		
-# Conf store for cortx-ha single node mini-provisioning:
+# Confstore for cortx-ha single node mini-provisioning:
+
+If the confstore file exists already then follow just the steps (#1.2) herein for encrypting the password and
+update the same in the existing file.
+
+If the confstore file does not exist then:
 1. Create a JSON configuration file which will be used by confstore as a backend.
     ```
 	Example JSON file:
@@ -85,7 +79,7 @@
 	$ from cortx.utils.security.cipher import Cipher, CipherInvalidToken
 	$ key = Cipher.generate_key(cluster_id, 'corosync-pacemaker')
     ```
-    Here use cluster_id from the JSON file above.
+    Here use cluster_id from the existing/above JSON file.
     ```
 	$ encrypt_text = Cipher.encrypt(key, 'admin'.encode('ascii'))
     ```
@@ -94,10 +88,10 @@
 	$ print(encrypt_text)
 	b'gAAAAABgCSb6rPYYM_59JNS8hLAnQt-J1FniehFJ-XW6QGE2T38rSVXoE1VnUkSE5R2qh8NuAtvxs5SCQ8khTa2LmUnF2fBhYA=='
     ```
-    Add this encrypted password as "secret" in the JSON file above.
+    Add/update this encrypted password as "secret" in the existing/above JSON file.
 
     Save this file to some location on the VM e.g. //root/example_configV1.json
-		
+
 # cortx-ha mini-provisioning:
 
 ### HA:Post_Install
