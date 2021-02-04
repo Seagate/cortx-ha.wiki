@@ -116,3 +116,8 @@ If need to revert the cortx-ha configuration done through post_install and confi
 ```
 $ ha_setup cleanup --config 'json:///root/example_configV1.json'
 ```
+
+# Starting the cortx cluster:
+````
+$ cortxha cluster start
+````
