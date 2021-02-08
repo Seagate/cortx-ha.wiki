@@ -119,5 +119,5 @@ $ ha_setup cleanup --config 'json:///root/example_configV1.json'
 
 # Starting the cortx cluster:
 ````
-$ cortxha cluster start
+$ cortx cluster start
 ````
