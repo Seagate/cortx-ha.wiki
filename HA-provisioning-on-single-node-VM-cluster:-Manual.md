@@ -29,6 +29,7 @@
 	$ systemctl start pcsd
     ```	
     3.5 Configure a password for the 'hacluster' user.
+           **Here for given wiki "admin" is used as password.**
     ```
 	$ echo <new-password> | passwd --stdin hacluster
     ```
