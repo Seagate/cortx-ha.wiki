@@ -7,6 +7,7 @@
 #"""
 #Example:
 #/usr/bin/env bash build_ha_rpm.sh /home/GID/path/cortx-ha GID
+#/usr/bin/env bash build_ha_rpm.sh /root/cortx-ha
 #"""
 
 REPO_PATH=$1
