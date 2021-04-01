@@ -6,7 +6,9 @@
 
 #"""
 #Example:
+# If repo in User dir
 #/usr/bin/env bash build_ha_rpm.sh /home/GID/path/cortx-ha GID
+# If repo in root
 #/usr/bin/env bash build_ha_rpm.sh /root/cortx-ha
 #"""
 
