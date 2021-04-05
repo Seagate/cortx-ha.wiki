@@ -66,7 +66,7 @@ Update following confstore template files on all of the 3-nodes.
     1. /opt/seagate/cortx/ha/conf/ha.post-install.tmpl.3-node
     2. /opt/seagate/cortx/ha/conf/ha.prepare.tmpl.3-node
 ```
-    These files do not contain any keys as of now, hence no need to update these.
+Above files do not contain any keys as of now, hence no need to update these.
 
 ```
     3. /opt/seagate/cortx/ha/conf/ha.config.tmpl.3-node
