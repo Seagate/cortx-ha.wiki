@@ -52,7 +52,7 @@
     ```
     Here use the same cluster_id as it will be added to confstore files.
     ```
-	$ encrypt_text = Cipher.encrypt(key, 'admin'.encode('ascii'))
+	 $ encrypt_text = Cipher.encrypt(key, 'admin'.encode('ascii'))
     ```
     Here 'admin' is the password that we want to use (from step 3.5 above).
     ```
