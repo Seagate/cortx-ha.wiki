@@ -75,19 +75,19 @@ a. Replace TMPL_MACHINE_ID with machine-id of particular VM. Run following comma
 ```
     $ cat /etc/machine-id
 ```  
-    b. Replace TMPL_CLUSTER_ID with the cluster-id to be used. Use the same value across 3-nodes.
-    c. Replace TMPL_NAME with the cluster name to be used. Use the same value across 3-nodes.
-    d. Replace TMPL_PRIVATE_FQDN with the hostname used in the step #3.1 above for a particular node.
-    e. Replace TMPL_TYPE with "VM".
-    f. Replace TMPL_USER with the HA cluster user used in step #3.5 i.e. "hacluster".
-    g. Replace TMPL_SECRET with the encrypted pacemaker cluster user password.
+b. Replace TMPL_CLUSTER_ID with the cluster-id to be used. Use the same value across 3-nodes.
+c. Replace TMPL_NAME with the cluster name to be used. Use the same value across 3-nodes.
+d. Replace TMPL_PRIVATE_FQDN with the hostname used in the step #3.1 above for a particular node.
+e. Replace TMPL_TYPE with "VM".
+f. Replace TMPL_USER with the HA cluster user used in step #3.5 i.e. "hacluster".
+g. Replace TMPL_SECRET with the encrypted pacemaker cluster user password.
 ```
     4. /opt/seagate/cortx/ha/conf/ha.init.tmpl.3-node
     5. /opt/seagate/cortx/ha/conf/ha.test.tmpl.3-node
     6. /opt/seagate/cortx/ha/conf/ha.reset.tmpl.3-node
     7. /opt/seagate/cortx/ha/conf/ha.cleanup.tmpl.3-node
 ```
-    Make changes same as the ha.config.tmpl.3-node file above.
+Make changes same as the ha.config.tmpl.3-node file above.
 
 # cortx-ha mini-provisioning:
 Run following mini-provisioning commands on the 3-nodes as per the Cortx 3-node deployment workflow.
