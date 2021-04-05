@@ -44,78 +44,94 @@
 	$ yum -y install cortx-ha
     ```
 		
-# Confstore for cortx-ha single node mini-provisioning:
+# Encrypt the pacemaker cluster user password:
+Open python3 prompt on one of the 3-nodes and run following commands:
+```
+    $ from cortx.utils.security.cipher import Cipher, CipherInvalidToken
+    $ key = Cipher.generate_key(cluster_id, 'corosync-pacemaker')
+```
 
-If the confstore file exists already then follow just the steps (#1.2) herein for encrypting the password and
-update the same in the existing file.
+Here use the same cluster_id as it will be added to confstore template files below.
+```
+    $ encrypt_text = Cipher.encrypt(key, 'admin'.encode('ascii'))
+```
+Here 'admin' is the password that we want to use (from step 3.5 above).
+```
+    $ print(encrypt_text)
+    b'gAAAAABgCSb6rPYYM_59JNS8hLAnQt-J1FniehFJ-XW6QGE2T38rSVXoE1VnUkSE5R2qh8NuAtvxs5SCQ8khTa2LmUnF2fBhYA=='
+```
 
-If the confstore file does not exist then:
-1. Create a JSON configuration file which will be used by confstore as a backend.
-    ```
-	Example JSON file:
-	{
-	  "cluster": {
-		"cluster_id": "123e4567-e89b-12d3-a456-426614174000",
-		"server_nodes": {
-		  "d77257ffb49f4263b57a62e85d91c9c9": "srvnode-1"
-		}
-	  },
-	  "corosync-pacemaker": {
-		"cluster_name": "cortx_cluster",
-		"user": "hacluster",
-		"secret": "gAAAAABgCSb6rPYYM_59JNS8hLAnQt-J1FniehFJ-XW6QGE2T38rSVXoE1VnUkSE5R2qh8NuAtvxs5SCQ8khTa2LmUnF2fBhYA=="
-	  }
-	}
-    ```
-    1.1 To get the machine id i.e. "d77257ffb49f4263b57a62e85d91c9c9" in above, run:
-    ```
-	$ cat /etc/machine-id
-    ``` 
-    Replace "d77257ffb49f4263b57a62e85d91c9c9" in the example JSON file with the output of this command.
+# Confstore for cortx-ha 3-node mini-provisioning:
+Update following confstore template files on all of the 3-nodes.
+```
+    1. /opt/seagate/cortx/ha/conf/ha.post-install.tmpl.3-node
+    2. /opt/seagate/cortx/ha/conf/ha.prepare.tmpl.3-node
+```
+Above files do not contain any keys as of now, hence no need to update these.
 
-    1.2 Encrypt the pacemaker cluster password.
-        
-    Open python3 prompt and run following commands:
-    ```
-	$ from cortx.utils.security.cipher import Cipher, CipherInvalidToken
-	$ key = Cipher.generate_key(cluster_id, 'corosync-pacemaker')
-    ```
-    Here use cluster_id from the existing/above JSON file.
-    ```
-	$ encrypt_text = Cipher.encrypt(key, 'admin'.encode('ascii'))
-    ```
-    Here 'admin' is the password that we want to use (from step 3.5 above).
-    ```
-	$ print(encrypt_text)
-	b'gAAAAABgCSb6rPYYM_59JNS8hLAnQt-J1FniehFJ-XW6QGE2T38rSVXoE1VnUkSE5R2qh8NuAtvxs5SCQ8khTa2LmUnF2fBhYA=='
-    ```
-    Add/update this encrypted password as "secret" in the existing/above JSON file.
+```
+    3. /opt/seagate/cortx/ha/conf/ha.config.tmpl.3-node
+```
+a. Replace TMPL_MACHINE_ID with machine-id of particular VM. Run following command to get machine-id of the VM:
+```
+    $ cat /etc/machine-id
+```
 
-    Save this file to some location on the VM e.g. //root/example_configV1.json
+b. Replace TMPL_CLUSTER_ID with the cluster-id to be used. Use the same value across 3-nodes.
+
+c. Replace TMPL_NAME with the cluster name to be used. Use the same value across 3-nodes.
+
+d. Replace TMPL_PRIVATE_FQDN with the hostname used in the step #3.1 above for a particular node.
+
+e. Replace TMPL_TYPE with "VM".
+
+f. Replace TMPL_USER with the HA cluster user used in step #3.5 i.e. "hacluster".
+
+g. Replace TMPL_SECRET with the encrypted pacemaker cluster user password above.
+
+```
+    4. /opt/seagate/cortx/ha/conf/ha.init.tmpl.3-node
+    5. /opt/seagate/cortx/ha/conf/ha.test.tmpl.3-node
+    6. /opt/seagate/cortx/ha/conf/ha.reset.tmpl.3-node
+    7. /opt/seagate/cortx/ha/conf/ha.cleanup.tmpl.3-node
+```
+
+Make changes same as the ha.config.tmpl.3-node file above.
 
 # cortx-ha mini-provisioning:
+Run following mini-provisioning commands on the 3-nodes as per the Cortx 3-node deployment workflow.
 
 ### HA:Post_Install
 ```
-$ ha_setup post_install --config 'json:///root/example_configV1.json'
+$ ha_setup post_install --config "yaml:///opt/seagate/cortx/ha/conf/ha.post-install.tmpl.3-node"
+```
+### HA:Prepare
+```
+$ ha_setup prepare --config "yaml:///opt/seagate/cortx/ha/conf/ha.prepare.tmpl.3-node"
 ```
 ### HA:Config
 ```
-$ ha_setup config --config 'json:///root/example_configV1.json'
+$ ha_setup config --config "yaml:///opt/seagate/cortx/ha/conf/ha.config.tmpl.3-node"
 ```
-With above two commands the cortx-ha should be provisioned. Following two commands are empty for now and provided just for the completeness.
+
+With above commands the cortx-ha should be provisioned. Following commands are empty currently and provided just for the completeness.
 ### HA:Init
 ```
-$ ha_setup init --config 'json:///root/example_configV1.json'
+$ ha_setup init --config "yaml:///opt/seagate/cortx/ha/conf/ha.init.tmpl.3-node"
 ```
 ### HA:Test
 ```
-$ ha_setup test --config 'json:///root/example_configV1.json'
+$ ha_setup test --config "yaml:///opt/seagate/cortx/ha/conf/ha.test.tmpl.3-node"
 ```
-If need to revert the cortx-ha configuration done through post_install and config commands then run:
+### HA:Reset
+```
+$ ha_setup reset --config "yaml:///opt/seagate/cortx/ha/conf/ha.reset.tmpl.3-node"
+```
+
+If need to revert the cortx-ha configuration then run:
 ### HA:Cleanup
 ```
-$ ha_setup cleanup --config 'json:///root/example_configV1.json'
+$ ha_setup cleanup --config "yaml:///opt/seagate/cortx/ha/conf/ha.cleanup.tmpl.3-node"
 ```
 
 # Starting the cortx cluster:
