@@ -48,12 +48,23 @@
 Update following confstore template files on all 3 VMs.
 
     ```
-        1. Create a JSON configuration file which will be used by confstore as a backend.
+        1. /opt/seagate/cortx/ha/conf/ha.post-install.tmpl.3-node
+        2. /opt/seagate/cortx/ha/conf/ha.prepare.tmpl.3-node
     ```
+        These files do not contain any keys as of now, hence no need to update these.
 
-   
-
-
+    ```
+        3. /opt/seagate/cortx/ha/conf/ha.config.tmpl.3-node
+    ```
+        a. Replace TMPL_MACHINE_ID with machine-id of particular VM. Run following command to get machine-id of the VM:
+    ```
+	$ cat /etc/machine-id
+    ```  
+        b. Replace TMPL_CLUSTER_ID with the cluster-id to be used. Use same value across 3-nodes.
+        c. Replace TMPL_NAME with the cluster name to be used. Use same value across 3-nodes.
+        d. Replace TMPL_PRIVATE_FQDN with the hostname used in the step #3.1 above for a particular node.
+        e. Replace TMPL_TYPE with "VM".
+        f. Replace TMPL_TYPE with "VM".
 
 
     1.1 To get the machine id i.e. "d77257ffb49f4263b57a62e85d91c9c9" in above, run:
