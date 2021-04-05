@@ -76,17 +76,13 @@ a. Replace TMPL_MACHINE_ID with machine-id of particular VM. Run following comma
 ```
     $ cat /etc/machine-id
 ```
+    
     b. Replace TMPL_CLUSTER_ID with the cluster-id to be used. Use the same value across 3-nodes.
-
-c. Replace TMPL_NAME with the cluster name to be used. Use the same value across 3-nodes.
-
-d. Replace TMPL_PRIVATE_FQDN with the hostname used in the step #3.1 above for a particular node.
-
-e. Replace TMPL_TYPE with "VM".
-
-f. Replace TMPL_USER with the HA cluster user used in step #3.5 i.e. "hacluster".
-
-g. Replace TMPL_SECRET with the encrypted pacemaker cluster user password.
+    c. Replace TMPL_NAME with the cluster name to be used. Use the same value across 3-nodes.
+    d. Replace TMPL_PRIVATE_FQDN with the hostname used in the step #3.1 above for a particular node.
+    e. Replace TMPL_TYPE with "VM".
+    f. Replace TMPL_USER with the HA cluster user used in step #3.5 i.e. "hacluster".
+    g. Replace TMPL_SECRET with the encrypted pacemaker cluster user password.
 
 ```
     4. /opt/seagate/cortx/ha/conf/ha.init.tmpl.3-node
