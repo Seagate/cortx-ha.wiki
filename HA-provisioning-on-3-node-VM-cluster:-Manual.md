@@ -1,7 +1,7 @@
 # Pre-requisites:
 1. Make sure that all cortx components except cortx-ha have been installed and configured on all of the 3-nodes.
 
-2. Install cortx-py-utils if not installed already on all of the 3-nodes.
+2. Install cortx-py-utils on all of the 3-nodes if not installed already.
 
     [Install steps](https://github.com/Seagate/cortx-utils/tree/main/py-utils)
 	
