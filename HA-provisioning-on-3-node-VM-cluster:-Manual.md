@@ -46,8 +46,11 @@
 		
 # Confstore for cortx-ha 3-node mini-provisioning:
 Update following confstore template files on all 3 VMs.
+
     ```
 1. Create a JSON configuration file which will be used by confstore as a backend.
+    ``` 
+
     ``` 
     1.1 To get the machine id i.e. "d77257ffb49f4263b57a62e85d91c9c9" in above, run:
     ```
