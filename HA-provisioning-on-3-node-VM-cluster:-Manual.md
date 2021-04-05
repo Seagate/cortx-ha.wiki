@@ -75,7 +75,7 @@ Above files do not contain any keys as of now, hence no need to update these.
 a. Replace TMPL_MACHINE_ID with machine-id of particular VM. Run following command to get machine-id of the VM:
 ```
     $ cat /etc/machine-id
-```  
+```
     b. Replace TMPL_CLUSTER_ID with the cluster-id to be used. Use the same value across 3-nodes.
 
 c. Replace TMPL_NAME with the cluster name to be used. Use the same value across 3-nodes.
