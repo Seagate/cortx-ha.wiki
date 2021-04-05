@@ -87,7 +87,7 @@ e. Replace TMPL_TYPE with "VM".
 
 f. Replace TMPL_USER with the HA cluster user used in step #3.5 i.e. "hacluster".
 
-g. Replace TMPL_SECRET with the encrypted pacemaker cluster user password.
+g. Replace TMPL_SECRET with the encrypted pacemaker cluster user password above.
 
 ```
     4. /opt/seagate/cortx/ha/conf/ha.init.tmpl.3-node
