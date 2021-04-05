@@ -71,7 +71,7 @@ Above files do not contain any keys as of now, hence no need to update these.
 ```
     3. /opt/seagate/cortx/ha/conf/ha.config.tmpl.3-node
 ```
-        a. Replace TMPL_MACHINE_ID with machine-id of particular VM. Run following command to get machine-id of the VM:
+a. Replace TMPL_MACHINE_ID with machine-id of particular VM. Run following command to get machine-id of the VM:
 ```
     $ cat /etc/machine-id
 ```  
