@@ -45,7 +45,6 @@
     ```
 
 # Encrypt the pacemaker cluster user password:
-
     Open python3 prompt on one of the 3-nodes and run following commands:
 
 # Confstore for cortx-ha 3-node mini-provisioning:
