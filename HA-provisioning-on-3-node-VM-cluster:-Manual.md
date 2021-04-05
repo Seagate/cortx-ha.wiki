@@ -51,7 +51,7 @@ Open python3 prompt on one of the 3-nodes and run following commands:
     $ key = Cipher.generate_key(cluster_id, 'corosync-pacemaker')
 ```
 
-Here use the same cluster_id as it will be added to confstore files.
+Here use the same cluster_id as it will be added to confstore template files below.
 ```
     $ encrypt_text = Cipher.encrypt(key, 'admin'.encode('ascii'))
 ```
