@@ -43,7 +43,24 @@
     ```
 	$ yum -y install cortx-ha
     ```
-		
+
+# Encrypt the pacemaker cluster user password.
+        
+    Open python3 prompt and run following commands:
+    ```
+	$ from cortx.utils.security.cipher import Cipher, CipherInvalidToken
+	$ key = Cipher.generate_key(cluster_id, 'corosync-pacemaker')
+    ```
+    Here use the same cluster_id as it will be added to confstore files.
+    ```
+	$ encrypt_text = Cipher.encrypt(key, 'admin'.encode('ascii'))
+    ```
+    Here 'admin' is the password that we want to use (from step 3.5 above).
+    ```
+	$ print(encrypt_text)
+	b'gAAAAABgCSb6rPYYM_59JNS8hLAnQt-J1FniehFJ-XW6QGE2T38rSVXoE1VnUkSE5R2qh8NuAtvxs5SCQ8khTa2LmUnF2fBhYA=='
+    ```
+
 # Confstore for cortx-ha 3-node mini-provisioning:
 Update following confstore template files on all 3 VMs.
 
@@ -60,38 +77,20 @@ Update following confstore template files on all 3 VMs.
     ```
 	$ cat /etc/machine-id
     ```  
-        b. Replace TMPL_CLUSTER_ID with the cluster-id to be used. Use same value across 3-nodes.
-        c. Replace TMPL_NAME with the cluster name to be used. Use same value across 3-nodes.
+        b. Replace TMPL_CLUSTER_ID with the cluster-id to be used. Use the same value across 3-nodes.
+        c. Replace TMPL_NAME with the cluster name to be used. Use the same value across 3-nodes.
         d. Replace TMPL_PRIVATE_FQDN with the hostname used in the step #3.1 above for a particular node.
         e. Replace TMPL_TYPE with "VM".
-        f. Replace TMPL_TYPE with "VM".
+        f. Replace TMPL_USER with the HA cluster user used in step #3.5 i.e. "hacluster".
+        g. Replace TMPL_SECRET with the encrypted pacemaker cluster user password.
 
-
-    1.1 To get the machine id i.e. "d77257ffb49f4263b57a62e85d91c9c9" in above, run:
     ```
-	$ cat /etc/machine-id
-    ``` 
-    Replace "d77257ffb49f4263b57a62e85d91c9c9" in the example JSON file with the output of this command.
-
-    1.2 Encrypt the pacemaker cluster password.
-        
-    Open python3 prompt and run following commands:
+        4. /opt/seagate/cortx/ha/conf/ha.init.tmpl.3-node
+        5. /opt/seagate/cortx/ha/conf/ha.test.tmpl.3-node
+        6. /opt/seagate/cortx/ha/conf/ha.reset.tmpl.3-node
+        7. /opt/seagate/cortx/ha/conf/ha.cleanup.tmpl.3-node
     ```
-	$ from cortx.utils.security.cipher import Cipher, CipherInvalidToken
-	$ key = Cipher.generate_key(cluster_id, 'corosync-pacemaker')
-    ```
-    Here use cluster_id from the existing/above JSON file.
-    ```
-	$ encrypt_text = Cipher.encrypt(key, 'admin'.encode('ascii'))
-    ```
-    Here 'admin' is the password that we want to use (from step 3.5 above).
-    ```
-	$ print(encrypt_text)
-	b'gAAAAABgCSb6rPYYM_59JNS8hLAnQt-J1FniehFJ-XW6QGE2T38rSVXoE1VnUkSE5R2qh8NuAtvxs5SCQ8khTa2LmUnF2fBhYA=='
-    ```
-    Add/update this encrypted password as "secret" in the existing/above JSON file.
-
-    Save this file to some location on the VM e.g. //root/example_configV1.json
+        Make changes same as the ha.config.tmpl.3-node file above.
 
 # cortx-ha mini-provisioning:
 
