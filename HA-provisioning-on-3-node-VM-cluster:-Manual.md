@@ -93,28 +93,39 @@ Update following confstore template files on all 3 VMs.
         Make changes same as the ha.config.tmpl.3-node file above.
 
 # cortx-ha mini-provisioning:
+Run following mini-provisioning commands on the 3-nodes as per the Cortx 3-node deployment workflow.
 
 ### HA:Post_Install
 ```
-$ ha_setup post_install --config 'json:///root/example_configV1.json'
+$ ha_setup post_install --config "yaml:///opt/seagate/cortx/ha/conf/ha.post-install.tmpl.3-node"
+```
+### HA:Prepare
+```
+$ ha_setup prepare --config "yaml:///opt/seagate/cortx/ha/conf/ha.prepare.tmpl.3-node"
 ```
 ### HA:Config
 ```
-$ ha_setup config --config 'json:///root/example_configV1.json'
+$ ha_setup config --config "yaml:///opt/seagate/cortx/ha/conf/ha.config.tmpl.3-node"
 ```
-With above two commands the cortx-ha should be provisioned. Following two commands are empty for now and provided just for the completeness.
+
+With above commands the cortx-ha should be provisioned. Following commands are empty currently and provided just for the completeness.
 ### HA:Init
 ```
-$ ha_setup init --config 'json:///root/example_configV1.json'
+$ ha_setup init --config "yaml:///opt/seagate/cortx/ha/conf/ha.init.tmpl.3-node"
 ```
 ### HA:Test
 ```
-$ ha_setup test --config 'json:///root/example_configV1.json'
+$ ha_setup test --config "yaml:///opt/seagate/cortx/ha/conf/ha.test.tmpl.3-node"
 ```
-If need to revert the cortx-ha configuration done through post_install and config commands then run:
+### HA:Reset
+```
+$ ha_setup reset --config "yaml:///opt/seagate/cortx/ha/conf/ha.reset.tmpl.3-node"
+```
+
+If need to revert the cortx-ha configuration then run:
 ### HA:Cleanup
 ```
-$ ha_setup cleanup --config 'json:///root/example_configV1.json'
+$ ha_setup cleanup --config "yaml:///opt/seagate/cortx/ha/conf/ha.cleanup.tmpl.3-node"
 ```
 
 # Starting the cortx cluster:
