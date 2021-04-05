@@ -1,11 +1,11 @@
 # Pre-requisites:
-1. Make sure that all cortx components except cortx-ha have been installed and configured.
+1. Make sure that all cortx components except cortx-ha have been installed and configured on all of the 3-nodes.
 
 2. Install cortx-py-utils if not installed already.
 
     [Install steps](https://github.com/Seagate/cortx-utils/tree/main/py-utils)
 	
-3. Install and setup Corosync/Pacamaker:
+3. Install and setup Corosync/Pacamaker on all of the 3-nodes:
 
     3.1 Make sure /etc/hosts is reflected properly or DNS is updated to resolve host names.
     ```
@@ -34,7 +34,7 @@
 	$ echo <new-password> | passwd --stdin hacluster
     ```
 	
-# Install cortx-ha:
+# Install cortx-ha on all of the 3-nodes:
 1. Add repository for Cortx
     ```
 	$ yum-config-manager --add-repo <Link to the cortx_iso>
@@ -46,7 +46,7 @@
 
 # Encrypt the pacemaker cluster user password.
         
-    Open python3 prompt and run following commands:
+    Open python3 prompt on one of the 3-nodes and run following commands:
     ```
 	$ from cortx.utils.security.cipher import Cipher, CipherInvalidToken
 	$ key = Cipher.generate_key(cluster_id, 'corosync-pacemaker')
@@ -62,7 +62,7 @@
     ```
 
 # Confstore for cortx-ha 3-node mini-provisioning:
-Update following confstore template files on all 3 VMs.
+Update following confstore template files on all of the 3-nodes.
 
     ```
         1. /opt/seagate/cortx/ha/conf/ha.post-install.tmpl.3-node
