@@ -46,7 +46,6 @@
 
 # Encrypt the pacemaker cluster user password:
     Open python3 prompt on one of the 3-nodes and run following commands:
-
     ```
 	$ from cortx.utils.security.cipher import Cipher, CipherInvalidToken
 	$ key = Cipher.generate_key(cluster_id, 'corosync-pacemaker')
@@ -60,7 +59,6 @@
 	$ print(encrypt_text)
 	b'gAAAAABgCSb6rPYYM_59JNS8hLAnQt-J1FniehFJ-XW6QGE2T38rSVXoE1VnUkSE5R2qh8NuAtvxs5SCQ8khTa2LmUnF2fBhYA=='
     ```
-
 
 # Confstore for cortx-ha 3-node mini-provisioning:
 Update following confstore template files on all of the 3-nodes.
