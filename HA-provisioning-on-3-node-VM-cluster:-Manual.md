@@ -50,6 +50,7 @@ Open python3 prompt on one of the 3-nodes and run following commands:
     $ from cortx.utils.security.cipher import Cipher, CipherInvalidToken
     $ key = Cipher.generate_key(cluster_id, 'corosync-pacemaker')
 ```
+
 Here use the same cluster_id as it will be added to confstore files.
 ```
     $ encrypt_text = Cipher.encrypt(key, 'admin'.encode('ascii'))
@@ -82,14 +83,18 @@ c. Replace TMPL_NAME with the cluster name to be used. Use the same value across
 d. Replace TMPL_PRIVATE_FQDN with the hostname used in the step #3.1 above for a particular node.
 
 e. Replace TMPL_TYPE with "VM".
+
 f. Replace TMPL_USER with the HA cluster user used in step #3.5 i.e. "hacluster".
+
 g. Replace TMPL_SECRET with the encrypted pacemaker cluster user password.
+
 ```
     4. /opt/seagate/cortx/ha/conf/ha.init.tmpl.3-node
     5. /opt/seagate/cortx/ha/conf/ha.test.tmpl.3-node
     6. /opt/seagate/cortx/ha/conf/ha.reset.tmpl.3-node
     7. /opt/seagate/cortx/ha/conf/ha.cleanup.tmpl.3-node
 ```
+
 Make changes same as the ha.config.tmpl.3-node file above.
 
 # cortx-ha mini-provisioning:
