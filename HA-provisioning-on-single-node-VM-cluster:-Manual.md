@@ -45,7 +45,7 @@
     ```
 		
 # Encrypt the pacemaker cluster user password:
-Open python3 prompt on one of the 3-nodes and run following commands:
+Open python3 prompt and run following commands:
 ```
     $ from cortx.utils.security.cipher import Cipher, CipherInvalidToken
     $ key = Cipher.generate_key(cluster_id, 'corosync-pacemaker')
@@ -61,25 +61,25 @@ Here 'admin' is the password that we want to use (from step 3.5 above).
     b'gAAAAABgCSb6rPYYM_59JNS8hLAnQt-J1FniehFJ-XW6QGE2T38rSVXoE1VnUkSE5R2qh8NuAtvxs5SCQ8khTa2LmUnF2fBhYA=='
 ```
 
-# Confstore for cortx-ha 3-node mini-provisioning:
-Update following confstore template files on all of the 3-nodes.
+# Confstore for single node VM mini-provisioning:
+Update following confstore template files.
 ```
-    1. /opt/seagate/cortx/ha/conf/ha.post-install.tmpl.3-node
-    2. /opt/seagate/cortx/ha/conf/ha.prepare.tmpl.3-node
+    1. /opt/seagate/cortx/ha/conf/ha.post-install.tmpl.1-node
+    2. /opt/seagate/cortx/ha/conf/ha.prepare.tmpl.1-node
 ```
 Above files do not contain any keys as of now, hence no need to update these.
 
 ```
-    3. /opt/seagate/cortx/ha/conf/ha.config.tmpl.3-node
+    3. /opt/seagate/cortx/ha/conf/ha.config.tmpl.1-node
 ```
-a. Replace TMPL_MACHINE_ID with machine-id of particular VM. Run following command to get machine-id of the VM:
+a. Replace TMPL_MACHINE_ID with machine-id of the VM. Run following command to get machine-id of the VM:
 ```
     $ cat /etc/machine-id
 ```
 
-b. Replace TMPL_CLUSTER_ID with the cluster-id to be used. Use the same value across 3-nodes.
+b. Replace TMPL_CLUSTER_ID with the cluster-id to be used.
 
-c. Replace TMPL_NAME with the cluster name to be used. Use the same value across 3-nodes.
+c. Replace TMPL_NAME with the cluster name to be used.
 
 d. Replace TMPL_PRIVATE_FQDN with the hostname used in the step #3.1 above for a particular node.
 
@@ -89,49 +89,51 @@ f. Replace TMPL_USER with the HA cluster user used in step #3.5 i.e. "hacluster"
 
 g. Replace TMPL_SECRET with the encrypted pacemaker cluster user password above.
 
+h. TMPL_VIRTUAL_HOST, TMPL_INTERFACES and TMPL_NETMASK could be left as it is.
+
 ```
-    4. /opt/seagate/cortx/ha/conf/ha.init.tmpl.3-node
-    5. /opt/seagate/cortx/ha/conf/ha.test.tmpl.3-node
-    6. /opt/seagate/cortx/ha/conf/ha.reset.tmpl.3-node
-    7. /opt/seagate/cortx/ha/conf/ha.cleanup.tmpl.3-node
+    4. /opt/seagate/cortx/ha/conf/ha.init.tmpl.1-node
+    5. /opt/seagate/cortx/ha/conf/ha.test.tmpl.1-node
+    6. /opt/seagate/cortx/ha/conf/ha.reset.tmpl.1-node
+    7. /opt/seagate/cortx/ha/conf/ha.cleanup.tmpl.1-node
 ```
 
-Make changes same as the ha.config.tmpl.3-node file above.
+Make changes same as the ha.config.tmpl.1-node file above.
 
 # cortx-ha mini-provisioning:
-Run following mini-provisioning commands on the 3-nodes as per the Cortx 3-node deployment workflow.
+Run following mini-provisioning commands:
 
 ### HA:Post_Install
 ```
-$ ha_setup post_install --config "yaml:///opt/seagate/cortx/ha/conf/ha.post-install.tmpl.3-node"
+$ ha_setup post_install --config "yaml:///opt/seagate/cortx/ha/conf/ha.post-install.tmpl.1-node"
 ```
 ### HA:Prepare
 ```
-$ ha_setup prepare --config "yaml:///opt/seagate/cortx/ha/conf/ha.prepare.tmpl.3-node"
+$ ha_setup prepare --config "yaml:///opt/seagate/cortx/ha/conf/ha.prepare.tmpl.1-node"
 ```
 ### HA:Config
 ```
-$ ha_setup config --config "yaml:///opt/seagate/cortx/ha/conf/ha.config.tmpl.3-node"
+$ ha_setup config --config "yaml:///opt/seagate/cortx/ha/conf/ha.config.tmpl.1-node"
 ```
 
 With above commands the cortx-ha should be provisioned. Following commands are empty currently and provided just for the completeness.
 ### HA:Init
 ```
-$ ha_setup init --config "yaml:///opt/seagate/cortx/ha/conf/ha.init.tmpl.3-node"
+$ ha_setup init --config "yaml:///opt/seagate/cortx/ha/conf/ha.init.tmpl.1-node"
 ```
 ### HA:Test
 ```
-$ ha_setup test --config "yaml:///opt/seagate/cortx/ha/conf/ha.test.tmpl.3-node"
+$ ha_setup test --config "yaml:///opt/seagate/cortx/ha/conf/ha.test.tmpl.1-node"
 ```
 ### HA:Reset
 ```
-$ ha_setup reset --config "yaml:///opt/seagate/cortx/ha/conf/ha.reset.tmpl.3-node"
+$ ha_setup reset --config "yaml:///opt/seagate/cortx/ha/conf/ha.reset.tmpl.1-node"
 ```
 
 If need to revert the cortx-ha configuration then run:
 ### HA:Cleanup
 ```
-$ ha_setup cleanup --config "yaml:///opt/seagate/cortx/ha/conf/ha.cleanup.tmpl.3-node"
+$ ha_setup cleanup --config "yaml:///opt/seagate/cortx/ha/conf/ha.cleanup.tmpl.1-node"
 ```
 
 # Starting the cortx cluster:
