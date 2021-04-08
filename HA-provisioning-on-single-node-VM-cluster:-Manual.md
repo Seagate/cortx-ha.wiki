@@ -48,7 +48,7 @@
 Open python3 prompt and run following commands:
 ```
     $ from cortx.utils.security.cipher import Cipher, CipherInvalidToken
-    $ key = Cipher.generate_key(cluster_id, 'corosync-pacemaker')
+    $ key = Cipher.generate_key(cluster_id, 'cortx')
 ```
 
 Here use the same cluster_id as it will be added to confstore template files below.
