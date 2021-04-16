@@ -138,5 +138,5 @@ $ ha_setup cleanup --config "yaml:///opt/seagate/cortx/ha/conf/ha.cleanup.tmpl.3
 
 # Starting the cortx cluster:
 ````
-$ cortx cluster start
+$ cortx cluster start --all
 ````
