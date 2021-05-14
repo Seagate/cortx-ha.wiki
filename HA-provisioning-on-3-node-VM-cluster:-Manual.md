@@ -89,7 +89,7 @@ f) Replace TMPL_USER with the HA cluster user used in step #3.5 i.e. "hacluster"
 
 g) Replace TMPL_SECRET with the encrypted pacemaker cluster user password above.
 
-h) Replace TMPL_VIRTUAL_HOST with vip, TMPL_INTERFACES with vip interface and TMPL_NETMASK with vip netmask.
+h) Replace TMPL_VIRTUAL_HOST with vip, TMPL_INTERFACES with vip interface and TMPL_NETMASK with vip netmask. Make sure the vip used here is not already in use.
 
 ```
     4. /opt/seagate/cortx/ha/conf/ha.init.tmpl.3-node
