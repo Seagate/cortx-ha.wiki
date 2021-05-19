@@ -113,6 +113,7 @@ $ ha_setup prepare --config "yaml:///opt/seagate/cortx/ha/conf/ha.prepare.tmpl.3
 ```
 ### HA:Config
 ```
+# Note: Use --dev to avoid mgmt_vip configuration
 $ ha_setup config --config "yaml:///opt/seagate/cortx/ha/conf/ha.config.tmpl.3-node"
 ```
 
@@ -133,6 +134,7 @@ $ ha_setup reset --config "yaml:///opt/seagate/cortx/ha/conf/ha.reset.tmpl.3-nod
 If need to revert the cortx-ha configuration then run:
 ### HA:Cleanup
 ```
+# Note: use --local option; If cleanup is required on current node only else it will assume as running in parallel on all node.
 $ ha_setup cleanup --config "yaml:///opt/seagate/cortx/ha/conf/ha.cleanup.tmpl.3-node"
 ```
 
