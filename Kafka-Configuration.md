@@ -13,16 +13,7 @@ yum-config-manager --add-repo "${CORTX_RELEASE_REPO}/cortx_iso/"
 rpm --import "${CORTX_RELEASE_REPO}/cortx_iso/RPM-GPG-KEY-Seagate"
 ```
 
-2. Cleanup
-```
-rm -rf /opt/kafka/config/server.properties
-rm -rf /opt/kafka/config/zookeeper.properties
-rm -rf /etc/cortx/message_bus.conf
-rm -rf /var/log/zookeeper /var/lib/zookeeper /var/log/kafka
-yum remove -y kafka* --nogpgcheck
-```
-
-3. Install Kafka
+2. Install Kafka
 ```
 yum install -y kafka*  --nogpgcheck
 ```
@@ -220,6 +211,17 @@ systemctl enable kafka
 systemctl start kafka-zookeeper
 sleep 5 # (kafka service needs zookeeper service to be up and running.)
 systemctl start kafka
+```
+
+### Cleanup
+
+1. Cleanup
+```
+rm -rf /opt/kafka/config/server.properties
+rm -rf /opt/kafka/config/zookeeper.properties
+rm -rf /etc/cortx/message_bus.conf
+rm -rf /var/log/zookeeper /var/lib/zookeeper /var/log/kafka
+yum remove -y kafka* --nogpgcheck
 ```
 
 # Ref command:
